@@ -22,16 +22,6 @@ The roadmap doubles as the local issue ledger: every work package is written so 
 - [x] Branch and tag ruleset definitions
 - [x] Bilingual governance documents (contributing, security, support, code of conduct, roadmap)
 
-### WP-2 — Macro runtime and host simulation (M1)
-
-- [ ] JSA capability spike: `ffi` file/registry/env probes and synthetic OOXML template loading in real WPS
-- [ ] Shared protocol module: seven commands, control IDs, callback names, template version `1`
-- [ ] Windows argument quoting and document path resolution aligned with the official VBA behavior
-- [ ] Zotero locator: environment override, App Paths and Zotero install registry keys, standard paths
-- [ ] Controller with injected host, bilingual messages, structured results, and exhaustive error handling
-- [ ] JSA host adapter for `Application`, `Shell`, `alert`, and `ffi`
-- [ ] Unit, contract, and VM-based host simulation tests with coverage thresholds
-
 ### WP-3 — Deterministic `.dotm` build and artifact verification (M2)
 
 - [ ] OOXML template sources authored as readable text (no binary base template)

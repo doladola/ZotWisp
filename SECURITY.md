@@ -4,10 +4,10 @@
 
 ## Supported versions
 
-| Version | Supported |
-|---|---|
-| 0.1.x | Yes |
-| Earlier pre-releases | No |
+| Version              | Supported |
+| -------------------- | --------- |
+| 0.1.x                | Yes       |
+| Earlier pre-releases | No        |
 
 ## Reporting a vulnerability
 
