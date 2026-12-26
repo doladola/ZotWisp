@@ -159,8 +159,9 @@ ZotWisp 默认通过 WPS 内置 `FileSystem` API 检查 `C:\Program Files\Zotero
 
 ## 已验证环境与已知限制
 
-- 已在 WPS Office 12.1.0.30321（32 位中文个人版、无 VBA）与 Zotero 9.0.3 / 11.0、64 位 Windows 11 上使用合成文档与合成库数据完成端到端验证。
-- **尚未测试**：WPS 64 位、英文版 WPS、Windows 10、所有语言环境下的非默认 Zotero 路径 `ffi` 回退、缺少笔记/批注数据时的 `Add Note` / `Add Annotation`、尾注引用、复杂修订历史以及超大文档。
+- 已在 WPS Office 12.1.0.30321（32 位中文个人版、无 VBA）与 64 位 Windows 11 上的 Zotero 11.0 验证：从发布 zip 安装并通过 SHA-256 校验、启动时无“启用宏”提示地加载模板、显示带 7 个按钮的 **Zotero** 选项卡，以及在路径包含空格、中文与括号的文档中点击 **Add/Edit Citation** 后成功打开 Zotero 官方“Zotero - 文档首选项”对话框。
+- 对话框与文档域编辑（引文、书目、样式切换、刷新、解除链接）由 Zotero 官方 WinWord 代理完成。请在每次发布时使用合成文献库数据按 [tests/e2e/CHECKLIST.md](tests/e2e/CHECKLIST.md) 验证这些依赖文献库数据的流程；v0.1.0 的环境验证记录见 [tests/e2e/RESULTS-v0.1.0.md](tests/e2e/RESULTS-v0.1.0.md)。
+- **v0.1.0 环境验证未覆盖**：依赖文献库数据的完整引文/书目插入、`Add Note` / `Add Annotation`（需笔记/批注数据）、尾注引用、复杂修订历史、WPS 64 位、英文版 WPS、Windows 10、超大文档，以及所有语言环境下的非默认 Zotero 路径 `ffi` 回退。
 - 未保存文档只传文档名（对齐 Zotero 官方 VBA 行为），其行为取决于 Zotero，尚未完整验证。
 - v0.1 功能区仅有文字。待确认 WPS 能稳定渲染本地 PNG 后再考虑原创图标。
 - 测试中 `Unlink Citations` 偶尔需要第二次点击才生效，属于时序问题；如首次无变化可重试一次。

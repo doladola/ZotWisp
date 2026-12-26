@@ -74,6 +74,18 @@ describe("createController", () => {
     assert.deepEqual(state.notifications, []);
   });
 
+  it("accepts callable control objects as passed by the WPS ribbon", () => {
+    const callableControl = () => {};
+    callableControl.id = "ZotWispAddEditCitation";
+    const { host, state } = createHost();
+    const result = createController(host).handleAction(callableControl);
+    assert.equal(result.ok, true);
+    assert.equal(result.reason, "launched");
+    assert.equal(result.command, "addEditCitation");
+    assert.equal(state.launches.length, 1);
+    assert.deepEqual(state.notifications, []);
+  });
+
   it("ignores unknown or malformed control objects without side effects", () => {
     const { host, state } = createHost();
     const controller = createController(host);

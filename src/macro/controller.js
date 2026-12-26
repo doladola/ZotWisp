@@ -61,11 +61,16 @@ export function createController(host, dependencies) {
   }
 
   /**
-   * @param {{ id?: unknown } | null | undefined} control
+   * @param {any} control WPS passes a callable object with an `id` property.
    * @returns {ActionResult}
    */
   function handleAction(control) {
-    var controlId = control && typeof control === "object" ? control.id : undefined;
+    // WPS CustomUI passes a function object with control properties. In unit
+    // tests and other embedders, plain objects are accepted as well.
+    var controlId =
+      control && (typeof control === "object" || typeof control === "function")
+        ? control.id
+        : undefined;
     var command = commandForControlId(controlId);
     if (!command) {
       return { ok: false, reason: "unknown-control" };

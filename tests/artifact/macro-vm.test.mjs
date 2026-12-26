@@ -81,6 +81,17 @@ describe("built macro in a WPS-like VM sandbox", () => {
     assert.equal(context.__zotwispLoad.runtime.ZotWispOnAction !== undefined, true);
   });
 
+  it("handles a callable ribbon control object like WPS does", () => {
+    const { context, calls } = createSandbox();
+    const control = () => {};
+    control.id = "ZotWispRefresh";
+    const result = context.ZotWispOnAction(control);
+    assert.equal(result.ok, true);
+    assert.equal(result.reason, "launched");
+    assert.equal(result.command, "refresh");
+    assert.equal(calls.shells.length, 1);
+  });
+
   it("reuses the initialized runtime across calls and ignores unknown controls", () => {
     const { context, calls } = createSandbox();
     assert.equal(context.ZotWispOnAction({ id: "ZotWispRefresh" }).ok, true);
