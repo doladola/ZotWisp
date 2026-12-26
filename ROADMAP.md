@@ -22,15 +22,6 @@ The roadmap doubles as the local issue ledger: every work package is written so 
 - [x] Branch and tag ruleset definitions
 - [x] Bilingual governance documents (contributing, security, support, code of conduct, roadmap)
 
-### WP-4 — Installer, automation, and documentation (M3)
-
-- [ ] PowerShell installer and uninstaller with conflict detection and checksum verification
-- [ ] Pester suites (PowerShell 5.1 and 7) and PSScriptAnalyzer configuration
-- [ ] GitHub Actions: `ci.yml`, `release.yml`, `codeql.yml`, `dependency-review.yml`
-- [ ] Bilingual README, architecture, development, testing, release, and troubleshooting documentation
-- [ ] Architecture Decision Records (ADRs)
-- [ ] Release packaging script: zip, checksums, SBOM, provenance
-
 ### WP-5 — Real-environment verification and `v0.1.0` release (M4)
 
 - [ ] Execute the real WPS Writer + Zotero manual E2E checklist on the candidate artifact

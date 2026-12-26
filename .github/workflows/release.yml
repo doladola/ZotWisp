@@ -1,0 +1,82 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions: {}
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: release
+    runs-on: windows-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Validate release tag
+        shell: pwsh
+        env:
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $tag = $env:TAG_NAME
+          $packageVersion = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          if ($tag -ne "v$packageVersion") {
+            throw "Release tag '$tag' does not match package.json version 'v$packageVersion'."
+          }
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run full verification pipeline
+        run: npm run ci
+
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            dist/release/ZotWisp.dotm
+            dist/release/ZotWisp-*.zip
+
+      - name: Publish GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $assets = @(Get-ChildItem -LiteralPath 'dist/release' -File | Sort-Object Name | ForEach-Object { $_.FullName })
+          if ($assets.Count -eq 0) {
+            throw 'No release assets were produced.'
+          }
+          gh release view $env:TAG_NAME *> $null
+          if ($LASTEXITCODE -eq 0) {
+            Write-Output "Release $env:TAG_NAME already exists; uploading assets with --clobber."
+            gh release upload $env:TAG_NAME @assets --clobber
+          } else {
+            $arguments = @($env:TAG_NAME, '--title', "ZotWisp $env:TAG_NAME", '--generate-notes', '--verify-tag')
+            if ($env:TAG_NAME -match '-') {
+              $arguments += '--prerelease'
+            }
+            gh release create @arguments @assets
+          }

@@ -22,15 +22,6 @@ ZotWisp 是一个小型、安全优先、仅面向 Windows 的 WPS 文字 Zotero
 - [x] 分支与标签规则集定义
 - [x] 中英双语治理文档（贡献指南、安全策略、支持说明、行为准则、路线图）
 
-### WP-4 — 安装器、自动化与文档（M3）
-
-- [ ] PowerShell 安装与卸载脚本，含冲突检测与哈希校验
-- [ ] Pester 测试套件（PowerShell 5.1 与 7）及 PSScriptAnalyzer 配置
-- [ ] GitHub Actions：`ci.yml`、`release.yml`、`codeql.yml`、`dependency-review.yml`
-- [ ] 中英双语 README、架构、开发、测试、发布与排障文档
-- [ ] 架构决策记录（ADR）
-- [ ] 发布打包脚本：zip、校验和、SBOM、构建来源证明
-
 ### WP-5 — 真实环境验证与 `v0.1.0` 发布（M4）
 
 - [ ] 在候选产物上执行真实 WPS 文字 + Zotero 手工 E2E 清单
