@@ -12,18 +12,18 @@
  * after the user allows it; default installations never reach this code.
  */
 
-export const ZOTERO_EXE_NAME = "zotero.exe";
-export const ZOTERO_PATH_ENV = "ZOTWISP_ZOTERO_PATH";
-export const APP_PATHS_KEY = "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\App Paths\\zotero.exe";
-export const ZOTERO_ROOT_KEY = "SOFTWARE\\Zotero\\Zotero";
+export var ZOTERO_EXE_NAME = "zotero.exe";
+export var ZOTERO_PATH_ENV = "ZOTWISP_ZOTERO_PATH";
+export var APP_PATHS_KEY = "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\App Paths\\zotero.exe";
+export var ZOTERO_ROOT_KEY = "SOFTWARE\\Zotero\\Zotero";
 
-export const STANDARD_ZOTERO_PATHS = Object.freeze([
+export var STANDARD_ZOTERO_PATHS = Object.freeze([
   "C:\\Program Files\\Zotero\\zotero.exe",
   "C:\\Program Files (x86)\\Zotero\\zotero.exe",
 ]);
 
-export const HIVES = Object.freeze(["HKCU", "HKLM"]);
-export const REGISTRY_VIEWS = Object.freeze(["default", "view64", "view32"]);
+export var HIVES = Object.freeze(["HKCU", "HKLM"]);
+export var REGISTRY_VIEWS = Object.freeze(["default", "view64", "view32"]);
 
 /**
  * @typedef {Object} RegistryRequest
@@ -48,7 +48,7 @@ export function normalizeCandidate(value) {
   if (typeof value !== "string") {
     return "";
   }
-  let candidate = value.trim();
+  var candidate = value.trim();
   if (
     candidate.length >= 2 &&
     candidate.charAt(0) === '"' &&
@@ -65,7 +65,7 @@ export function normalizeCandidate(value) {
  * @returns {string}
  */
 function joinBasePath(base, relative) {
-  const normalizedBase = normalizeCandidate(base);
+  var normalizedBase = normalizeCandidate(base);
   if (normalizedBase.length === 0) {
     return "";
   }
@@ -83,7 +83,7 @@ function safeFileExists(host, path) {
   }
   try {
     return host.fileExists(path) === true;
-  } catch {
+  } catch (_error) {
     return false;
   }
 }
@@ -98,9 +98,9 @@ function safeEnvironment(host, name) {
     return "";
   }
   try {
-    const value = host.getEnv(name);
+    var value = host.getEnv(name);
     return typeof value === "string" ? value : "";
-  } catch {
+  } catch (_error) {
     return "";
   }
 }
@@ -115,9 +115,9 @@ function safeRegistry(host, request) {
     return "";
   }
   try {
-    const value = host.readRegistryString(request);
+    var value = host.readRegistryString(request);
     return typeof value === "string" ? value : "";
-  } catch {
+  } catch (_error) {
     return "";
   }
 }
@@ -132,50 +132,52 @@ export function locateZotero(host) {
   }
 
   /** @type {Record<string, boolean>} */
-  const seen = {};
+  var seen = {};
 
   /**
    * @param {string} raw
    * @returns {string | null}
    */
-  function consider(raw) {
-    const candidate = normalizeCandidate(raw);
+  var consider = function (raw) {
+    var candidate = normalizeCandidate(raw);
     if (candidate.length === 0) {
       return null;
     }
-    const key = "path:" + candidate.toLowerCase();
+    var key = "path:" + candidate.toLowerCase();
     if (seen[key] === true) {
       return null;
     }
     seen[key] = true;
     return safeFileExists(host, candidate) ? candidate : null;
-  }
+  };
 
   // Phase 1: standard paths only (JSA FileSystem, no ffi).
-  for (let index = 0; index < STANDARD_ZOTERO_PATHS.length; index += 1) {
-    const found = consider(STANDARD_ZOTERO_PATHS[index]);
+  var found;
+  var standardIndex;
+  for (standardIndex = 0; standardIndex < STANDARD_ZOTERO_PATHS.length; standardIndex += 1) {
+    found = consider(STANDARD_ZOTERO_PATHS[standardIndex]);
     if (found) {
       return found;
     }
   }
 
   // Phase 2: explicit override and environment-expanded paths (ffi fallback).
-  const override = normalizeCandidate(safeEnvironment(host, ZOTERO_PATH_ENV));
-  let found = consider(override);
+  found = consider(normalizeCandidate(safeEnvironment(host, ZOTERO_PATH_ENV)));
   if (found) {
     return found;
   }
 
-  const environmentBases = [
+  var environmentBases = [
     ["ProgramFiles", "Zotero\\zotero.exe"],
     ["ProgramFiles(x86)", "Zotero\\zotero.exe"],
     ["LOCALAPPDATA", "Programs\\Zotero\\zotero.exe"],
     ["LOCALAPPDATA", "Zotero\\zotero.exe"],
   ];
-  for (let index = 0; index < environmentBases.length; index += 1) {
-    const variableName = environmentBases[index][0];
-    const relativePath = environmentBases[index][1];
-    const baseValue = safeEnvironment(host, variableName);
+  var envIndex;
+  for (envIndex = 0; envIndex < environmentBases.length; envIndex += 1) {
+    var variableName = environmentBases[envIndex][0];
+    var relativePath = environmentBases[envIndex][1];
+    var baseValue = safeEnvironment(host, variableName);
     if (baseValue.length > 0) {
       found = consider(joinBasePath(baseValue, relativePath));
       if (found) {
@@ -185,15 +187,18 @@ export function locateZotero(host) {
   }
 
   // Phase 3: App Paths registry entries (ffi fallback).
-  for (let hiveIndex = 0; hiveIndex < HIVES.length; hiveIndex += 1) {
-    for (let viewIndex = 0; viewIndex < REGISTRY_VIEWS.length; viewIndex += 1) {
-      const value = safeRegistry(host, {
-        hive: /** @type {"HKCU" | "HKLM"} */ (HIVES[hiveIndex]),
-        view: /** @type {"default" | "view64" | "view32"} */ (REGISTRY_VIEWS[viewIndex]),
-        subkey: APP_PATHS_KEY,
-        value: "",
-      });
-      found = consider(value);
+  var hiveIndex;
+  var viewIndex;
+  for (hiveIndex = 0; hiveIndex < HIVES.length; hiveIndex += 1) {
+    for (viewIndex = 0; viewIndex < REGISTRY_VIEWS.length; viewIndex += 1) {
+      found = consider(
+        safeRegistry(host, {
+          hive: /** @type {"HKCU" | "HKLM"} */ (HIVES[hiveIndex]),
+          view: /** @type {"default" | "view64" | "view32"} */ (REGISTRY_VIEWS[viewIndex]),
+          subkey: APP_PATHS_KEY,
+          value: "",
+        }),
+      );
       if (found) {
         return found;
       }
@@ -201,14 +206,14 @@ export function locateZotero(host) {
   }
 
   // Phase 4: Zotero installer registry keys (ffi fallback).
-  for (let hiveIndex = 0; hiveIndex < HIVES.length; hiveIndex += 1) {
-    const hive = /** @type {"HKCU" | "HKLM"} */ (HIVES[hiveIndex]);
-    for (let viewIndex = 0; viewIndex < REGISTRY_VIEWS.length; viewIndex += 1) {
-      const view = /** @type {"default" | "view64" | "view32"} */ (REGISTRY_VIEWS[viewIndex]);
-      const version = normalizeCandidate(
+  for (hiveIndex = 0; hiveIndex < HIVES.length; hiveIndex += 1) {
+    for (viewIndex = 0; viewIndex < REGISTRY_VIEWS.length; viewIndex += 1) {
+      var hive = /** @type {"HKCU" | "HKLM"} */ (HIVES[hiveIndex]);
+      var view = /** @type {"default" | "view64" | "view32"} */ (REGISTRY_VIEWS[viewIndex]);
+      var version = normalizeCandidate(
         safeRegistry(host, {
-          hive,
-          view,
+          hive: hive,
+          view: view,
           subkey: ZOTERO_ROOT_KEY,
           value: "CurrentVersion",
         }),
@@ -216,11 +221,11 @@ export function locateZotero(host) {
       if (version.length === 0) {
         continue;
       }
-      const versionedRoot = ZOTERO_ROOT_KEY + "\\" + version;
+      var versionedRoot = ZOTERO_ROOT_KEY + "\\" + version;
       found = consider(
         safeRegistry(host, {
-          hive,
-          view,
+          hive: hive,
+          view: view,
           subkey: versionedRoot + "\\Main",
           value: "PathToExe",
         }),
@@ -228,9 +233,9 @@ export function locateZotero(host) {
       if (found) {
         return found;
       }
-      const installDir = safeRegistry(host, {
-        hive,
-        view,
+      var installDir = safeRegistry(host, {
+        hive: hive,
+        view: view,
         subkey: versionedRoot + "\\Main",
         value: "Install Directory",
       });
@@ -242,8 +247,8 @@ export function locateZotero(host) {
       }
       found = consider(
         safeRegistry(host, {
-          hive,
-          view,
+          hive: hive,
+          view: view,
           subkey: "SOFTWARE\\Zotero\\Zotero " + version + "\\bin",
           value: "PathToExe",
         }),
