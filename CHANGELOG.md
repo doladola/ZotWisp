@@ -27,7 +27,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Known limitations
 
-- Tested on WPS Office 12.1.0.30321 (32-bit, Chinese Personal, no VBA) with Zotero 9.0.3 and 11.0 on 64-bit Windows 11; WPS 64-bit, English WPS, Windows 10, endnotes, complex revision histories, and large documents are untested.
+- v0.1.0 environment verification on WPS Office 12.1.0.30321 (32-bit, Chinese Personal, no VBA) + Zotero 11.0 + 64-bit Windows 11 covered the release-zip installer, startup template loading, the Zotero tab with seven buttons, and launching Zotero's official Document Preferences dialog from a real ribbon click. Full library-dependent citation/bibliography flows depend on Zotero's official WinWord agent and remain in the manual E2E checklist; see `tests/e2e/RESULTS-v0.1.0.md`.
+- WPS 64-bit, English WPS, Windows 10, endnotes, complex revision histories, and large documents are untested.
 - Ribbon buttons are text-only in v0.1; no icons yet.
 - `Add Note` and `Add Annotation` require matching Zotero notes/annotations and are verified only when such synthetic data is present.
 - Unsaved documents pass only the document name, matching Zotero's official VBA behavior; behavior depends on Zotero.

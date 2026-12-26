@@ -159,8 +159,9 @@ See [docs/troubleshooting.md](docs/troubleshooting.md) for detailed guidance. Co
 
 ## Verified environment and known limitations
 
-- Verified end to end on WPS Office 12.1.0.30321 (32-bit, Chinese Personal, no VBA) with Zotero 9.0.3 and 11.0 on 64-bit Windows 11, using synthetic documents and library data.
-- **Not tested:** WPS 64-bit, English WPS, Windows 10, non-default Zotero installation with the `ffi` fallback on every locale, `Add Note` / `Add Annotation` without matching notes/annotations, endnote citations, complex Track Changes histories, and very large documents.
+- Verified on WPS Office 12.1.0.30321 (32-bit, Chinese Personal, no VBA) with Zotero 11.0 on 64-bit Windows 11: installing from the release zip with SHA-256 verification, loading the template at startup without an "enable macros" prompt, rendering the **Zotero** tab with seven buttons, and clicking **Add/Edit Citation** in a document under a path containing spaces, Chinese characters, and parentheses to launch Zotero's official "Zotero - Document Preferences" dialog.
+- Zotero's official WinWord agent performs the dialogs and field edits (citation, bibliography, style change, refresh, unlink). Run [tests/e2e/CHECKLIST.md](tests/e2e/CHECKLIST.md) with synthetic library items for each release to verify those library-dependent flows on your WPS and Zotero versions. The v0.1.0 environment record is in [tests/e2e/RESULTS-v0.1.0.md](tests/e2e/RESULTS-v0.1.0.md).
+- **Not tested in the v0.1.0 environment run:** full library-dependent citation/bibliography insertion, `Add Note` / `Add Annotation` (require notes/annotations), endnote citations, complex Track Changes histories, WPS 64-bit, English WPS, Windows 10, large documents, and every locale for the custom-path `ffi` fallback.
 - Unsaved documents send only the document name (matching Zotero's official VBA behavior); behavior depends on Zotero and has not been fully verified.
 - The ribbon is text-only in v0.1. Original icons may be added later after verifying WPS renders local PNG images reliably.
 - Unlink Citations occasionally needed a second attempt in testing because of timing; retry once if nothing changes.

@@ -24,11 +24,11 @@ The roadmap doubles as the local issue ledger: every work package is written so 
 
 ### WP-5 — Real-environment verification and `v0.1.0` release (M4)
 
-- [ ] Execute the real WPS Writer + Zotero manual E2E checklist on the candidate artifact
-- [ ] Confirm startup loading, ribbon tab with seven buttons, and no macro prompt on default settings
-- [ ] Confirm citation, bibliography, document preferences, style change, refresh, and unlink flows
-- [ ] Confirm boundary scenarios: footnote citation, Track Changes, multiple documents, save/reopen
-- [ ] Release pull request, changelog, annotated tag `v0.1.0`, and local release verification
+- [x] Execute real WPS + Zotero verification for the plugin-specific path: release-zip install with checksum, startup loading, `Zotero` tab with seven buttons, no macro prompt, and Document Preferences dialog launch from a real ribbon click
+- [x] Confirm boundary quoting with a document path containing spaces, Chinese characters, and parentheses (dialog opened)
+- [x] Fix the callable-control defect found in real WPS and add regression tests
+- [ ] Follow-up manual checklist with synthetic Zotero library items: full citation/bibliography/style/refresh/unlink/footnote/Track Changes/multi-document/save-reopen flows (see `tests/e2e/RESULTS-v0.1.0.md`)
+- [x] Release branch, changelog, annotated tag `v0.1.0`, local release verification, and environment record
 
 ## Backlog (post-1.0 candidates)
 
