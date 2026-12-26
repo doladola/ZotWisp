@@ -27,3 +27,7 @@ Thumbs.db
 
 # Local-only working notes (never publish personal data)
 .local/
+
+# PowerShell test runner output
+testResults*.xml
+

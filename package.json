@@ -19,7 +19,11 @@
     "test:unit": "node --test tests/unit/*.test.mjs",
     "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=src/** --test-coverage-lines=95 --test-coverage-branches=90 --test-coverage-functions=95 tests/unit/*.test.mjs",
     "build": "node scripts/build.mjs",
-    "verify": "node scripts/verify.mjs"
+    "verify": "node scripts/verify.mjs",
+    "package:release": "node scripts/package-release.mjs",
+    "release:prepare": "node scripts/prepare-release.mjs",
+    "audit:privacy": "node scripts/audit-privacy.mjs",
+    "ci": "npm run format:check && npm run lint && npm run typecheck && npm run audit:privacy && npm run test:coverage && npm run test && npm run build && npm run verify && npm run package:release"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

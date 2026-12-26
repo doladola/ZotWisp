@@ -297,6 +297,11 @@ function parseXmlPart(name, text, errors) {
  */
 export function verifyDotm(input, options = {}) {
   const buffer = toBuffer(input);
+  if (buffer.length < 22 || buffer.readUInt32LE(0) !== 0x04034b50) {
+    throw new DotmVerificationError([
+      "ZIP archive is invalid: missing local file header signature",
+    ]);
+  }
   const errors = [];
   /** @type {Record<string, Uint8Array>} */
   let files;
