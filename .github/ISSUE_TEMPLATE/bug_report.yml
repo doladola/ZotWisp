@@ -1,0 +1,111 @@
+name: Bug report
+description: Report a defect in ZotWisp, its build, installer, or documentation.
+title: "bug: "
+labels:
+  - type/bug
+  - status/needs-triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a problem. **Privacy first:** remove your name, email address, user folder,
+        document paths, machine name, Zotero profile name, and real library items from everything you paste.
+        Use synthetic examples such as `Example Author (2024)` and placeholders such as `%APPDATA%`.
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Preflight checks
+      options:
+        - label: I searched existing issues and the documentation for the same problem.
+          required: true
+        - label: I removed personal information and real research data from this report and its attachments.
+          required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Macro runtime (citation, bibliography, refresh, unlink)
+        - Ribbon tab or buttons
+        - Build or `.dotm` artifact
+        - Installer or uninstaller
+        - Documentation
+        - CI, release, or tooling
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: ZotWisp version
+      description: Release tag, commit SHA, or "local build" with the commit SHA.
+      placeholder: "v0.1.0"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the problem and its impact.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Start Zotero ...
+        2. Open a WPS Writer document ...
+        3. Click ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include the exact message shown by WPS or Zotero. Redact personal paths.
+    validations:
+      required: true
+  - type: input
+    id: wps-version
+    attributes:
+      label: WPS version, architecture, edition, and language
+      placeholder: "e.g. 12.1.0.00000, 32-bit, Personal, Chinese"
+    validations:
+      required: true
+  - type: input
+    id: zotero-version
+    attributes:
+      label: Zotero version
+      placeholder: "e.g. 11.0 (64-bit)"
+    validations:
+      required: true
+  - type: input
+    id: windows-version
+    attributes:
+      label: Windows version
+      placeholder: "e.g. Windows 11 24H2 x64"
+    validations:
+      required: true
+  - type: dropdown
+    id: conflicts
+    attributes:
+      label: Coexisting Zotero templates or add-ins
+      options:
+        - None
+        - Microsoft Word Startup `Zotero.dotm` is present
+        - Legacy Zotero JSA add-in under `jsaddons` is present
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Additional context or redacted evidence
+      description: Logs, screenshots with personal data removed, or links to a minimal synthetic test document.
