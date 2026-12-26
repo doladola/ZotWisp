@@ -1,0 +1,39 @@
+name: Feature request
+description: Propose a focused improvement that fits the ZotWisp scope.
+title: "feat: "
+labels:
+  - type/feature
+  - status/needs-triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ZotWisp is intentionally small: one JSA template, no network access, no telemetry,
+        no auto-update, and no non-citation features. Please explain the user problem first.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What user problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope confirmation
+      options:
+        - label: This request does not require network access, telemetry, auto-update, or online accounts inside the plugin.
+          required: true
+        - label: This request keeps citation processing delegated to the official Zotero WinWord agent.
+          required: true
+        - label: I am willing to help with tests, documentation, or a pull request (optional).

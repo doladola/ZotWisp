@@ -1,0 +1,45 @@
+name: Release checklist
+description: Track one release from release branch to published GitHub Release.
+title: "release: v"
+labels:
+  - type/release
+  - area/release
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Semantic version without the leading "v".
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: candidate
+    attributes:
+      label: Candidate artifact SHA-256
+      description: SHA-256 of the `.dotm` built from the release pull request.
+      placeholder: "64 hexadecimal characters"
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Release gates
+      options:
+        - label: "`npm run ci` passes on the release branch (lint, format, typecheck, privacy audit, tests, build, verify)."
+          required: true
+        - label: "`CHANGELOG.md` and `package.json` carry the release version."
+          required: true
+        - label: The complete `tests/e2e/CHECKLIST.md` was executed on real WPS Writer and Zotero with the candidate artifact.
+          required: true
+        - label: E2E evidence is attached to the release pull request and contains no personal information.
+          required: true
+        - label: Release notes categories, milestone, and closed issues are checked.
+          required: true
+        - label: After merge, tag `vX.Y.Z` is pushed and the release workflow attaches `.dotm`, zip, checksums, SBOM, and provenance.
+          required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Release notes
+      description: Highlights, breaking changes, and known limitations. Keep it concise; commit-based notes are generated automatically.
