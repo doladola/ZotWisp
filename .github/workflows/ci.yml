@@ -51,31 +51,27 @@ jobs:
           retention-days: 14
 
   installer:
-    name: installer (${{ matrix.shell }})
+    name: installer
     runs-on: windows-latest
     timeout-minutes: 20
     permissions:
       contents: read
-    strategy:
-      fail-fast: false
-      matrix:
-        shell: [pwsh, powershell]
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - name: Install PowerShell test modules
-        shell: ${{ matrix.shell }}
+      - name: Install PowerShell test modules (PowerShell 7)
+        shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
           Set-PSRepository -Name PSGallery -InstallationPolicy Trusted
           Install-Module Pester -RequiredVersion 5.7.1 -Scope CurrentUser -Force -SkipPublisherCheck
           Install-Module PSScriptAnalyzer -RequiredVersion 1.23.0 -Scope CurrentUser -Force
 
-      - name: Lint PowerShell scripts
-        shell: ${{ matrix.shell }}
+      - name: Lint PowerShell scripts (PowerShell 7)
+        shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
           Import-Module PSScriptAnalyzer -RequiredVersion 1.23.0
@@ -85,8 +81,35 @@ jobs:
             throw 'PSScriptAnalyzer reported issues.'
           }
 
-      - name: Run Pester tests
-        shell: ${{ matrix.shell }}
+      - name: Run Pester tests (PowerShell 7)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Import-Module Pester -RequiredVersion 5.7.1
+          Invoke-Pester -Path tests/pester -Output Detailed -CI
+
+      - name: Install PowerShell test modules (Windows PowerShell 5.1)
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+          Set-PSRepository -Name PSGallery -InstallationPolicy Trusted
+          Install-Module Pester -RequiredVersion 5.7.1 -Scope CurrentUser -Force -SkipPublisherCheck
+          Install-Module PSScriptAnalyzer -RequiredVersion 1.23.0 -Scope CurrentUser -Force
+
+      - name: Lint PowerShell scripts (Windows PowerShell 5.1)
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Import-Module PSScriptAnalyzer -RequiredVersion 1.23.0
+          $results = @(Invoke-ScriptAnalyzer -Path scripts -Recurse -Severity Warning, Error)
+          if ($results.Count -gt 0) {
+            $results | Format-Table RuleName, Severity, ScriptName, Line, Message -AutoSize -Wrap
+            throw 'PSScriptAnalyzer reported issues.'
+          }
+
+      - name: Run Pester tests (Windows PowerShell 5.1)
+        shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
           Import-Module Pester -RequiredVersion 5.7.1
