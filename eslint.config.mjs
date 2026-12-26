@@ -28,7 +28,15 @@ export default [
     },
     rules: {
       "no-console": "off",
-      "no-unused-vars": ["error", { argsIgnorePattern: "^_", caughtErrors: "all" }],
+      "no-unused-vars": [
+        "error",
+        {
+          argsIgnorePattern: "^_",
+          varsIgnorePattern: "^_",
+          caughtErrorsIgnorePattern: "^_",
+          caughtErrors: "all",
+        },
+      ],
       "no-var": "error",
       "prefer-const": "error",
       eqeqeq: ["error", "always"],
@@ -42,6 +50,8 @@ export default [
       },
     },
     rules: {
+      "no-var": "off",
+      "prefer-const": "off",
       "no-eval": "error",
       "no-implied-eval": "error",
       "no-new-func": "error",

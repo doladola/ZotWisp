@@ -10,16 +10,16 @@
  * - ffi.LoadLibrary / FFI.BigIntToPointer for optional registry/env fallback
  */
 
-const SHELL_WINDOW_STYLE = 1;
-const ENV_BUFFER_CHARS = 32768;
-const REGISTRY_BUFFER_CHARS = 16384;
-const RRF_RT_REG_SZ = 0x00000002;
-const VIEW_FLAGS = Object.freeze({
+var SHELL_WINDOW_STYLE = 1;
+var ENV_BUFFER_CHARS = 32768;
+var REGISTRY_BUFFER_CHARS = 16384;
+var RRF_RT_REG_SZ = 0x00000002;
+var VIEW_FLAGS = Object.freeze({
   default: 0,
   view64: 0x00010000,
   view32: 0x00020000,
 });
-const HIVE_HANDLES = Object.freeze({
+var HIVE_HANDLES = Object.freeze({
   HKCU: 0x80000001,
   HKLM: 0x80000002,
 });
@@ -39,12 +39,24 @@ const HIVE_HANDLES = Object.freeze({
  */
 function globalRuntime() {
   return {
-    application: () => (typeof Application !== "undefined" ? Application : null),
-    shell: () => (typeof Shell === "function" ? Shell : null),
-    alert: () => (typeof alert === "function" ? alert : null),
-    fileSystem: () => (typeof FileSystem !== "undefined" ? FileSystem : null),
-    ffi: () => (typeof ffi !== "undefined" ? ffi : null),
-    FFI: () => (typeof FFI !== "undefined" ? FFI : null),
+    application: function () {
+      return typeof Application !== "undefined" ? Application : null;
+    },
+    shell: function () {
+      return typeof Shell === "function" ? Shell : null;
+    },
+    alert: function () {
+      return typeof alert === "function" ? alert : null;
+    },
+    fileSystem: function () {
+      return typeof FileSystem !== "undefined" ? FileSystem : null;
+    },
+    ffi: function () {
+      return typeof ffi !== "undefined" ? ffi : null;
+    },
+    FFI: function () {
+      return typeof FFI !== "undefined" ? FFI : null;
+    },
   };
 }
 
@@ -53,8 +65,8 @@ function globalRuntime() {
  * @returns {JsaRuntime}
  */
 function resolveRuntime(overrides) {
-  const base = globalRuntime();
-  const source = overrides || {};
+  var base = globalRuntime();
+  var source = overrides || {};
   return {
     application: typeof source.application === "function" ? source.application : base.application,
     shell: typeof source.shell === "function" ? source.shell : base.shell,
@@ -71,10 +83,10 @@ function resolveRuntime(overrides) {
  * @returns {string}
  */
 function decodeUtf16(buffer, count) {
-  let result = "";
-  const limit = Math.min(count, buffer.length);
-  for (let index = 0; index < limit; index += 1) {
-    const code = buffer[index];
+  var result = "";
+  var limit = Math.min(count, buffer.length);
+  for (var index = 0; index < limit; index += 1) {
+    var code = buffer[index];
     if (code === 0) {
       break;
     }
@@ -88,16 +100,16 @@ function decodeUtf16(buffer, count) {
  * @returns {import("./controller.js").ControllerHost}
  */
 export function createJsaHost(runtimeOverrides) {
-  const runtime = resolveRuntime(runtimeOverrides);
+  var runtime = resolveRuntime(runtimeOverrides);
 
   /** @type {any} */
-  let kernel32 = null;
-  let kernel32Unavailable = false;
+  var kernel32 = null;
+  var kernel32Unavailable = false;
   /** @type {any} */
-  let advapi32 = null;
-  let advapi32Unavailable = false;
+  var advapi32 = null;
+  var advapi32Unavailable = false;
   /** @type {any} */
-  let sizeBufferType = null;
+  var sizeBufferType = null;
 
   /**
    * @returns {any}
@@ -107,7 +119,7 @@ export function createJsaHost(runtimeOverrides) {
       return kernel32;
     }
     try {
-      const api = runtime.ffi();
+      var api = runtime.ffi();
       if (!api || typeof api.LoadLibrary !== "function") {
         kernel32Unavailable = true;
         return null;
@@ -122,7 +134,7 @@ export function createJsaHost(runtimeOverrides) {
         kernel32Unavailable = true;
       }
       return kernel32;
-    } catch {
+    } catch (_error) {
       kernel32Unavailable = true;
       return null;
     }
@@ -136,7 +148,7 @@ export function createJsaHost(runtimeOverrides) {
       return advapi32;
     }
     try {
-      const api = runtime.ffi();
+      var api = runtime.ffi();
       if (!api || typeof api.LoadLibrary !== "function") {
         advapi32Unavailable = true;
         return null;
@@ -159,7 +171,7 @@ export function createJsaHost(runtimeOverrides) {
         advapi32Unavailable = true;
       }
       return advapi32;
-    } catch {
+    } catch (_error) {
       advapi32Unavailable = true;
       return null;
     }
@@ -174,12 +186,12 @@ export function createJsaHost(runtimeOverrides) {
       return false;
     }
     try {
-      const fileSystem = runtime.fileSystem();
+      var fileSystem = runtime.fileSystem();
       if (!fileSystem) {
         return false;
       }
       if (typeof fileSystem.stat === "function") {
-        const stats = fileSystem.stat(path);
+        var stats = fileSystem.stat(path);
         if (stats && typeof stats.isFile === "function") {
           return stats.isFile() === true;
         }
@@ -187,7 +199,7 @@ export function createJsaHost(runtimeOverrides) {
       if (typeof fileSystem.existsSync === "function") {
         return fileSystem.existsSync(path) === true;
       }
-    } catch {
+    } catch (_error) {
       return false;
     }
     return false;
@@ -201,19 +213,19 @@ export function createJsaHost(runtimeOverrides) {
     if (typeof name !== "string" || name.length === 0) {
       return null;
     }
-    const lib = loadKernel32();
+    var lib = loadKernel32();
     if (!lib) {
       return null;
     }
     try {
-      const buffer = new Uint16Array(ENV_BUFFER_CHARS);
-      const length = Number(lib.GetEnvironmentVariableW(name, buffer.buffer, ENV_BUFFER_CHARS));
+      var buffer = new Uint16Array(ENV_BUFFER_CHARS);
+      var length = Number(lib.GetEnvironmentVariableW(name, buffer.buffer, ENV_BUFFER_CHARS));
       if (!(length > 0) || length >= ENV_BUFFER_CHARS) {
         return null;
       }
-      const value = decodeUtf16(buffer, length);
+      var value = decodeUtf16(buffer, length);
       return value.length > 0 ? value : null;
-    } catch {
+    } catch (_error) {
       return null;
     }
   }
@@ -226,20 +238,20 @@ export function createJsaHost(runtimeOverrides) {
     if (!request || typeof request !== "object") {
       return null;
     }
-    const hive = request.hive;
+    var hive = request.hive;
     if (typeof hive !== "string" || !Object.prototype.hasOwnProperty.call(HIVE_HANDLES, hive)) {
       return null;
     }
-    const subkey = request.subkey;
+    var subkey = request.subkey;
     if (typeof subkey !== "string" || subkey.length === 0) {
       return null;
     }
-    const valueName = typeof request.value === "string" ? request.value : "";
-    const view = typeof request.view === "string" ? request.view : "default";
-    const viewFlag = Object.prototype.hasOwnProperty.call(VIEW_FLAGS, view) ? VIEW_FLAGS[view] : 0;
+    var valueName = typeof request.value === "string" ? request.value : "";
+    var view = typeof request.view === "string" ? request.view : "default";
+    var viewFlag = Object.prototype.hasOwnProperty.call(VIEW_FLAGS, view) ? VIEW_FLAGS[view] : 0;
 
-    const ffiApi = runtime.ffi();
-    const ffiLow = runtime.FFI();
+    var ffiApi = runtime.ffi();
+    var ffiLow = runtime.FFI();
     if (
       !ffiApi ||
       !ffiLow ||
@@ -248,7 +260,7 @@ export function createJsaHost(runtimeOverrides) {
     ) {
       return null;
     }
-    const lib = loadAdvapi32();
+    var lib = loadAdvapi32();
     if (!lib) {
       return null;
     }
@@ -256,30 +268,22 @@ export function createJsaHost(runtimeOverrides) {
       if (!sizeBufferType) {
         sizeBufferType = ffiApi.Buffer("uint32");
       }
-      const hkey = ffiLow.BigIntToPointer(HIVE_HANDLES[hive]);
-      const data = new Uint16Array(REGISTRY_BUFFER_CHARS);
-      const size = new sizeBufferType();
+      var hkey = ffiLow.BigIntToPointer(HIVE_HANDLES[hive]);
+      var data = new Uint16Array(REGISTRY_BUFFER_CHARS);
+      var size = new sizeBufferType();
       size.write(data.byteLength);
-      const flags = RRF_RT_REG_SZ | viewFlag;
-      const status = lib.RegGetValueW(
-        hkey,
-        subkey,
-        valueName,
-        flags,
-        null,
-        data.buffer,
-        size.ref(),
-      );
+      var flags = RRF_RT_REG_SZ | viewFlag;
+      var status = lib.RegGetValueW(hkey, subkey, valueName, flags, null, data.buffer, size.ref());
       if (status !== 0) {
         return null;
       }
-      const bytes = Number(size.read());
+      var bytes = Number(size.read());
       if (!(bytes > 0)) {
         return null;
       }
-      const result = decodeUtf16(data, Math.floor(bytes / 2));
+      var result = decodeUtf16(data, Math.floor(bytes / 2));
       return result.length > 0 ? result : null;
-    } catch {
+    } catch (_error) {
       return null;
     }
   }
@@ -288,12 +292,12 @@ export function createJsaHost(runtimeOverrides) {
     /**
      * @returns {{ Path: string, Name: string } | null}
      */
-    getActiveDocument() {
-      const application = runtime.application();
+    getActiveDocument: function () {
+      var application = runtime.application();
       if (!application) {
         return null;
       }
-      const document = application.ActiveDocument;
+      var document = application.ActiveDocument;
       if (!document) {
         return null;
       }
@@ -306,8 +310,8 @@ export function createJsaHost(runtimeOverrides) {
     /**
      * @param {string} message
      */
-    notifyUser(message) {
-      const alertFunction = runtime.alert();
+    notifyUser: function (message) {
+      var alertFunction = runtime.alert();
       if (typeof alertFunction !== "function") {
         throw new Error("WPS alert function is unavailable");
       }
@@ -317,16 +321,16 @@ export function createJsaHost(runtimeOverrides) {
     /**
      * @param {string} commandLine
      */
-    launch(commandLine) {
-      const shellFunction = runtime.shell();
+    launch: function (commandLine) {
+      var shellFunction = runtime.shell();
       if (typeof shellFunction !== "function") {
         throw new Error("WPS Shell function is unavailable");
       }
       shellFunction(commandLine, SHELL_WINDOW_STYLE);
     },
 
-    fileExists,
-    getEnv,
-    readRegistryString,
+    fileExists: fileExists,
+    getEnv: getEnv,
+    readRegistryString: readRegistryString,
   };
 }

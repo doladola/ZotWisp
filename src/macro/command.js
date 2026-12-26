@@ -20,7 +20,7 @@ export function buildIntegrationCommandLine(options) {
   if (!options || typeof options !== "object") {
     throw new TypeError("Integration command options are required");
   }
-  const executable = typeof options.zoteroExe === "string" ? options.zoteroExe.trim() : "";
+  var executable = typeof options.zoteroExe === "string" ? options.zoteroExe.trim() : "";
   if (executable.length === 0) {
     throw new TypeError("A Zotero executable path is required");
   }

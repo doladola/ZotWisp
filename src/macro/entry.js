@@ -5,7 +5,7 @@ import { createJsaHost } from "./jsa-host.js";
 // Names must match ON_ACTION_CALLBACK and ON_LOAD_CALLBACK in protocol.js.
 // The build wraps these exports into top-level ES5 function declarations
 // so WPS CustomUI callbacks can resolve them globally.
-const controller = createController(createJsaHost());
+var controller = createController(createJsaHost());
 
 /**
  * @param {{ id?: unknown } | null | undefined} control

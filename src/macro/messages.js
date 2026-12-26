@@ -3,7 +3,7 @@
  * Bilingual user-facing messages. English first, Simplified Chinese second.
  */
 
-export const MESSAGES = Object.freeze({
+export var MESSAGES = Object.freeze({
   NO_DOCUMENT: "Open a WPS Writer document first.\n请先在 WPS 文字中打开一个文档。",
   NO_DOCUMENT_PATH:
     "Cannot determine the active document path. Save the document and try again.\n无法确定当前文档路径，请保存文档后重试。",
@@ -14,27 +14,17 @@ export const MESSAGES = Object.freeze({
 });
 
 /**
- * @param {unknown} error
+ * @param {any} error
  * @returns {string}
  */
 export function formatLaunchFailure(error) {
-  let detail = "";
+  var detail = "";
   if (typeof error === "string" || typeof error === "number" || typeof error === "boolean") {
     detail = String(error);
-  } else if (
-    error &&
-    typeof error === "object" &&
-    "message" in error &&
-    typeof (/** @type {{ message?: unknown }} */ (error).message) === "string"
-  ) {
-    detail = /** @type {{ message: string }} */ (error).message;
-  } else if (
-    error &&
-    typeof error === "object" &&
-    "message" in error &&
-    typeof (/** @type {{ message?: unknown }} */ (error).message) === "number"
-  ) {
-    detail = String(/** @type {{ message: number }} */ (error).message);
+  } else if (error && typeof error === "object" && typeof error.message === "string") {
+    detail = error.message;
+  } else if (error && typeof error === "object" && typeof error.message === "number") {
+    detail = String(error.message);
   }
   detail = detail.trim();
   return detail.length > 0 ? MESSAGES.LAUNCH_FAILED + "\n" + detail : MESSAGES.LAUNCH_FAILED;

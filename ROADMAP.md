@@ -22,15 +22,6 @@ The roadmap doubles as the local issue ledger: every work package is written so 
 - [x] Branch and tag ruleset definitions
 - [x] Bilingual governance documents (contributing, security, support, code of conduct, roadmap)
 
-### WP-3 — Deterministic `.dotm` build and artifact verification (M2)
-
-- [ ] OOXML template sources authored as readable text (no binary base template)
-- [ ] ES5 macro bundling with esbuild, top-level global callback wrappers, and ES5 re-parsing
-- [ ] CustomUI generator and `JDEData.bin` generator
-- [ ] Deterministic ZIP writer with fixed timestamps and CRC verification
-- [ ] Independent artifact verifier: structure, XML, relationships, Content-Types, bans, and reproducibility
-- [ ] Artifact tests including double-build hash equality
-
 ### WP-4 — Installer, automation, and documentation (M3)
 
 - [ ] PowerShell installer and uninstaller with conflict detection and checksum verification

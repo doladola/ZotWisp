@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 /**
  * Windows path and command-line helpers with no dependency on WPS globals.
+ * Written in ES5-compatible syntax for the JSA macro target.
  */
 
 /**
@@ -9,8 +10,8 @@
  * @returns {string}
  */
 function repeatCharacter(character, count) {
-  let result = "";
-  for (let index = 0; index < count; index += 1) {
+  var result = "";
+  for (var index = 0; index < count; index += 1) {
     result += character;
   }
   return result;
@@ -25,12 +26,12 @@ function repeatCharacter(character, count) {
  * @returns {string}
  */
 export function joinWindowsPath(directory, fileName) {
-  const name = typeof fileName === "string" ? fileName : "";
+  var name = typeof fileName === "string" ? fileName : "";
   if (name.length === 0) {
     return "";
   }
-  const rawDirectory = typeof directory === "string" ? directory.replace(/\//g, "\\") : "";
-  const normalizedDirectory = rawDirectory.replace(/\\+$/, "");
+  var rawDirectory = typeof directory === "string" ? directory.replace(/\//g, "\\") : "";
+  var normalizedDirectory = rawDirectory.replace(/\\+$/, "");
   if (normalizedDirectory.length === 0) {
     if (/^[\\/]+$/.test(rawDirectory)) {
       return "\\" + name;
@@ -52,11 +53,11 @@ export function resolveDocumentPath(documentInfo) {
   if (!documentInfo || typeof documentInfo !== "object") {
     return "";
   }
-  const name = typeof documentInfo.Name === "string" ? documentInfo.Name : "";
+  var name = typeof documentInfo.Name === "string" ? documentInfo.Name : "";
   if (name.length === 0) {
     return "";
   }
-  const directory = typeof documentInfo.Path === "string" ? documentInfo.Path : "";
+  var directory = typeof documentInfo.Path === "string" ? documentInfo.Path : "";
   return joinWindowsPath(directory, name);
 }
 
@@ -66,21 +67,22 @@ export function resolveDocumentPath(documentInfo) {
  * receiving process receives the exact original argument.
  *
  * @param {unknown} value
- * @param {boolean} [alwaysQuote=false]
+ * @param {boolean} [alwaysQuote]
  * @returns {string}
  */
-export function quoteWindowsArgument(value, alwaysQuote = false) {
-  const text = value === null || value === undefined ? "" : String(value);
+export function quoteWindowsArgument(value, alwaysQuote) {
+  var forceQuotes = alwaysQuote === true;
+  var text = value === null || value === undefined ? "" : String(value);
   if (text.length === 0) {
     return '""';
   }
-  if (!alwaysQuote && !/[\s"]/.test(text)) {
+  if (!forceQuotes && !/[\s"]/.test(text)) {
     return text;
   }
-  let result = '"';
-  let backslashes = 0;
-  for (let index = 0; index < text.length; index += 1) {
-    const character = text.charAt(index);
+  var result = '"';
+  var backslashes = 0;
+  for (var index = 0; index < text.length; index += 1) {
+    var character = text.charAt(index);
     if (character === "\\") {
       backslashes += 1;
       continue;

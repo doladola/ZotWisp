@@ -2,14 +2,17 @@
 /**
  * Integration protocol shared by the macro runtime, ribbon generator, and tests.
  * Values mirror Zotero's official WinWord integration agent command line.
+ *
+ * This file is bundled into the ES5 macro output; keep it free of syntax
+ * that esbuild cannot lower to ES5 (const/let, arrows, default parameters).
  */
 
-export const AGENT = "WinWord";
-export const TEMPLATE_VERSION = "1";
-export const ON_ACTION_CALLBACK = "ZotWispOnAction";
-export const ON_LOAD_CALLBACK = "rxIRibbonUI_onLoad";
+export var AGENT = "WinWord";
+export var TEMPLATE_VERSION = "1";
+export var ON_ACTION_CALLBACK = "ZotWispOnAction";
+export var ON_LOAD_CALLBACK = "rxIRibbonUI_onLoad";
 
-export const COMMANDS = Object.freeze({
+export var COMMANDS = Object.freeze({
   ADD_EDIT_CITATION: "addEditCitation",
   ADD_EDIT_BIBLIOGRAPHY: "addEditBibliography",
   ADD_NOTE: "addNote",
@@ -20,7 +23,7 @@ export const COMMANDS = Object.freeze({
 });
 
 /** @type {ReadonlyArray<string>} */
-export const COMMAND_LIST = Object.freeze([
+export var COMMAND_LIST = Object.freeze([
   COMMANDS.ADD_EDIT_CITATION,
   COMMANDS.ADD_EDIT_BIBLIOGRAPHY,
   COMMANDS.ADD_NOTE,
@@ -34,7 +37,7 @@ export const COMMAND_LIST = Object.freeze([
  * Stable control identifiers in ribbon order.
  * @type {ReadonlyArray<Readonly<{ id: string, command: string }>>}
  */
-export const BUTTONS = Object.freeze([
+export var BUTTONS = Object.freeze([
   Object.freeze({ id: "ZotWispAddEditCitation", command: COMMANDS.ADD_EDIT_CITATION }),
   Object.freeze({ id: "ZotWispAddEditBibliography", command: COMMANDS.ADD_EDIT_BIBLIOGRAPHY }),
   Object.freeze({ id: "ZotWispAddNote", command: COMMANDS.ADD_NOTE }),
@@ -45,7 +48,7 @@ export const BUTTONS = Object.freeze([
 ]);
 
 /** @type {Readonly<Record<string, string>>} */
-export const COMMAND_BY_CONTROL_ID = Object.freeze({
+export var COMMAND_BY_CONTROL_ID = Object.freeze({
   ZotWispAddEditCitation: COMMANDS.ADD_EDIT_CITATION,
   ZotWispAddEditBibliography: COMMANDS.ADD_EDIT_BIBLIOGRAPHY,
   ZotWispAddNote: COMMANDS.ADD_NOTE,
