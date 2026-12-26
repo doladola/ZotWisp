@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Build and coverage outputs
+dist/
+coverage/
+*.tsbuildinfo
+
+# Test and tool scratch files
+.artifacts/
+.tmp/
+.temp/
+*.log
+
+# Editors and operating systems
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Local-only working notes (never publish personal data)
+.local/
