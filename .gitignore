@@ -31,3 +31,7 @@ Thumbs.db
 # PowerShell test runner output
 testResults*.xml
 
+
+# CI-downloaded tool modules
+.tools/
+
