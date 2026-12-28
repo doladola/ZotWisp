@@ -25,9 +25,9 @@ npm run ci
 
 ## Local and GitHub workflow
 
-The project is developed locally first; GitHub issues, pull requests, rulesets, and workflows are kept ready for a public remote.
+Development happens through issues, branches, and pull requests on the hosted GitHub repository; the local workflow mirrors the same checks.
 
-1. **Ledger item**: every change maps to a work package in `ROADMAP.md` locally, or to a GitHub issue once a remote exists. Write the problem, scope, acceptance criteria, and test plan before coding.
+1. **Ledger item**: every change maps to a GitHub issue or a work package in `ROADMAP.md`. Write the problem, scope, acceptance criteria, and test plan before coding.
 2. **Branch**: branch from an up-to-date `main` using `feat/<id>-slug`, `fix/<id>-slug`, `docs/`, `test/`, `chore/`, `ci/`, or `release/vX.Y.Z`.
 3. **Commits**: use [Conventional Commits](https://www.conventionalcommits.org/), for example `feat(macro): map refresh button to refresh command`. Keep commits reviewable and include tests with behavior changes.
 4. **Verify locally**: run `npm run ci` and, for macro/ribbon/build/installer changes, complete the manual E2E checklist.
@@ -56,4 +56,4 @@ Use `.github/PULL_REQUEST_TEMPLATE.md`. PR titles must follow Conventional Commi
 
 ## Labels
 
-`type/bug`, `type/feature`, `type/docs`, `type/chore`, `type/release`, `area/macro`, `area/build`, `area/installer`, `area/ci`, `area/docs`, `area/release`, `priority/p0`–`priority/p3`, `status/needs-triage`, `status/needs-info`, `status/blocked`, `status/e2e-required`, `dependencies`, `skip-changelog`.
+`type/bug`, `type/feature`, `type/docs`, `type/chore`, `type/release`, `area/macro`, `area/build`, `area/installer`, `area/ci`, `area/docs`, `area/release`, `priority/p0`, `priority/p1`, `priority/p2`, `priority/p3`, `status/needs-triage`, `status/needs-info`, `status/blocked`, `status/e2e-required`, `dependencies`, `skip-changelog`.

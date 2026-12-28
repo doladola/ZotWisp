@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Repository hygiene contract tests for rulesets, workflow SHA pinning, required check names, Dependabot, labels, issue chooser, and changelog/version alignment.
+- Pester coverage for missing startup directories, explicit checksum files, and lock-only uninstall cleanup.
+
+### Changed
+
+- Runtime unit tests now cover every branch in `locator.js` and `jsa-host.js`; coverage gates are raised to 100% for lines, branches, and functions.
+- Updated English and Simplified Chinese documentation for the hosted repository, private vulnerability reporting, Dependency Graph setup, and tooling versions.
+
 ## [0.1.0] - 2026-12-26
 
 ### Added

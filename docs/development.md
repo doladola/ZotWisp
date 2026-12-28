@@ -17,20 +17,20 @@ npm run ci
 
 ## Commands
 
-| Command                                   | Purpose                                                                                                           |
-| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `npm run format` / `npm run format:check` | Apply / verify Prettier formatting (English/Chinese Markdown, JS/MJS, YAML, JSON).                                |
-| `npm run lint`                            | ESLint 9 flat config; enforces security rules for macro source (`no-eval`, forbidden globals, restricted syntax). |
-| `npm run typecheck`                       | `tsc --noEmit` with `checkJs` in strict mode for runtime and build code.                                          |
-| `npm run test:unit`                       | Node built-in test runner for unit tests.                                                                         |
-| `npm run test:coverage`                   | Unit tests with V8 coverage and thresholds (lines/functions >= 95%, branches >= 90%, only `src/**`).              |
-| `npm test`                                | Unit + contract + artifact tests (including VM-sandboxed macro execution).                                        |
-| `npm run build`                           | Bundle the macro and generate `dist\ZotWisp.dotm`; self-verifies before writing.                                  |
-| `npm run verify`                          | Independently verify `dist\ZotWisp.dotm` against `package.json`.                                                  |
-| `npm run package:release`                 | Create release zip, CycloneDX SBOM, and SHA-256 checksums under `dist\release`.                                   |
-| `npm run release:prepare -- <version>`    | Bump `package.json` / `package-lock.json` after adding the matching `CHANGELOG.md` section.                       |
-| `npm run audit:privacy`                   | Scan Git-tracked text files for concrete user paths, emails, and secret patterns.                                 |
-| `npm run ci`                              | Local CI mirror: format check, lint, typecheck, privacy audit, coverage, tests, build, verify, package.           |
+| Command                                   | Purpose                                                                                                         |
+| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `npm run format` / `npm run format:check` | Apply / verify Prettier formatting (English/Chinese Markdown, JS/MJS, YAML, JSON).                              |
+| `npm run lint`                            | ESLint flat config; enforces security rules for macro source (`no-eval`, forbidden globals, restricted syntax). |
+| `npm run typecheck`                       | `tsc --noEmit` with `checkJs` in strict mode for runtime and build code.                                        |
+| `npm run test:unit`                       | Node built-in test runner for unit tests.                                                                       |
+| `npm run test:coverage`                   | Unit tests with V8 coverage and thresholds (100% lines, branches, and functions, only `src/**`).                |
+| `npm test`                                | Unit + contract + artifact tests (including VM-sandboxed macro execution).                                      |
+| `npm run build`                           | Bundle the macro and generate `dist\ZotWisp.dotm`; self-verifies before writing.                                |
+| `npm run verify`                          | Independently verify `dist\ZotWisp.dotm` against `package.json`.                                                |
+| `npm run package:release`                 | Create release zip, CycloneDX SBOM, and SHA-256 checksums under `dist\release`.                                 |
+| `npm run release:prepare -- <version>`    | Bump `package.json` / `package-lock.json` after adding the matching `CHANGELOG.md` section.                     |
+| `npm run audit:privacy`                   | Scan Git-tracked text files for concrete user paths, emails, and secret patterns.                               |
+| `npm run ci`                              | Local CI mirror: format check, lint, typecheck, privacy audit, coverage, tests, build, verify, package.         |
 
 PowerShell installer checks:
 
@@ -52,7 +52,7 @@ scripts/*.mjs                   CLI entry points
 scripts/install.ps1             user installer (PS 5.1+, bilingual output)
 scripts/uninstall.ps1           user uninstaller
 tests/unit/                     pure unit tests
-tests/contract/                 ribbon <-> protocol contract tests
+tests/contract/                 ribbon/protocol and repository hygiene tests
 tests/artifact/                 artifact, verifier, packaging, VM tests
 tests/pester/                   installer/uninstaller tests
 tests/e2e/                      manual acceptance checklist
@@ -87,9 +87,9 @@ docs/                           bilingual architecture/development/testing/relea
 
 ## Local and GitHub workflow
 
-The project is developed with a local Git flow; GitHub templates, rulesets, and workflows are kept ready for a remote.
+Development happens through GitHub issues, branches, and pull requests; the local workflow mirrors the same gates.
 
-1. Track each change as a work package in `ROADMAP.md` locally, or as a GitHub issue once hosted. Write scope, acceptance criteria, and test plan first.
+1. Track each change as a GitHub issue or a work package in `ROADMAP.md`. Write scope, acceptance criteria, and test plan first.
 2. Branch from `main`: `feat/<id>-slug`, `fix/<id>-slug`, `docs/`, `test/`, `chore/`, `ci/`, or `release/vX.Y.Z`.
 3. Use Conventional Commits, e.g. `fix(macro): handle trailing slash in document path`.
 4. Add failing-then-passing tests for behavior changes and update bilingual docs.

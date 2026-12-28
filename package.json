@@ -17,7 +17,7 @@
     "typecheck": "tsc --noEmit",
     "test": "node --test tests/unit/*.test.mjs tests/contract/*.test.mjs tests/artifact/*.test.mjs",
     "test:unit": "node --test tests/unit/*.test.mjs",
-    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=src/** --test-coverage-lines=95 --test-coverage-branches=90 --test-coverage-functions=95 tests/unit/*.test.mjs",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=src/** --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 tests/unit/*.test.mjs",
     "build": "node scripts/build.mjs",
     "verify": "node scripts/verify.mjs",
     "package:release": "node scripts/package-release.mjs",

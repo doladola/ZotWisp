@@ -13,8 +13,7 @@
 
 Do **not** open a public issue for a vulnerability.
 
-- Once the repository is hosted on GitHub, use **Security → Report a vulnerability** (GitHub Private Vulnerability Reporting) so the report stays private between you and the maintainers.
-- During the local-only phase, contact the maintainers privately through the same channel used to obtain this repository.
+- Use **Security → Report a vulnerability** on the GitHub repository (GitHub Private Vulnerability Reporting) so the report stays private between you and the maintainers.
 
 Please include the affected version or commit, WPS and Zotero versions, a minimal reproduction using synthetic data, impact, and any suggested mitigation. Never attach real library data, credentials, or personal paths.
 

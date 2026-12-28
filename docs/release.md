@@ -85,6 +85,6 @@ ZotWisp uses Semantic Versioning (`MAJOR.MINOR.PATCH`, optional `-prerelease`). 
 - Fix the cause on a new branch/PR; do not rewrite a published tag. Delete the draft/incomplete GitHub Release and tag only if it was never announced, then re-tag the fixed commit with an incremented version (for example `v0.1.1`) or recreate the same tag only when the old one is still unpublished.
 - For a bad published release, publish a patch release and mark the old GitHub Release as such in its notes; never silently move tags (the `Protect version tags` ruleset forbids updates/deletions).
 
-## Local-only operation
+## Local rehearsal
 
-Before a GitHub remote exists, run the same steps locally: `npm run ci`, Pester, E2E checklist, build/package, annotated tag `vX.Y.Z` (no push), and archive `dist/release/` checksums. Pushing the tag later triggers the same workflow without changes.
+To rehearse a release locally, run the same steps without pushing: `npm run ci`, Pester, E2E checklist, build/package, annotated tag `vX.Y.Z` (do not push), and archive `dist/release/` checksums. Pushing the tag later triggers the same workflow without changes.

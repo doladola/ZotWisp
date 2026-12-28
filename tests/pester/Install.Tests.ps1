@@ -199,6 +199,22 @@ Describe 'install.ps1' {
         Test-Path -LiteralPath $legacyTemplate | Should -BeTrue
     }
 
+    It 'creates the startup directory when it does not exist' {
+        $fixture = New-InstallFixture
+        Remove-Item -LiteralPath $fixture.Startup -Recurse -Force
+        Invoke-Install -Fixture $fixture | Out-Null
+        Test-Path -LiteralPath (Join-Path $fixture.Startup 'ZotWisp.dotm') | Should -BeTrue
+    }
+
+    It 'verifies against an explicit -ChecksumFile path' {
+        $fixture = New-InstallFixture
+        $defaultChecksums = Join-Path $fixture.ArtifactDir 'SHA256SUMS.txt'
+        $customChecksums = Join-Path $fixture.Root 'custom-checksums.txt'
+        Move-Item -LiteralPath $defaultChecksums -Destination $customChecksums
+        Invoke-Install -Fixture $fixture -Extra @{ ChecksumFile = $customChecksums } | Out-Null
+        Test-Path -LiteralPath (Join-Path $fixture.Startup 'ZotWisp.dotm') | Should -BeTrue
+    }
+
     It 'honours -WhatIf without copying or changing files' {
         $fixture = New-InstallFixture
         $unrelated = Join-Path $fixture.Startup 'Keep.dotm'

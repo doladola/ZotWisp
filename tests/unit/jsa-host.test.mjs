@@ -196,6 +196,77 @@ describe("createJsaHost - document and host actions", () => {
       }
     }
   });
+
+  it("returns safe failures when all WPS globals are absent", () => {
+    const names = ["Application", "Shell", "alert", "FileSystem", "ffi", "FFI"];
+    const previous = Object.fromEntries(
+      names.map((name) => [name, Object.getOwnPropertyDescriptor(globalThis, name)]),
+    );
+    try {
+      for (const name of names) {
+        delete globalThis[name];
+      }
+      const host = createJsaHost();
+      assert.equal(host.getActiveDocument(), null);
+      assert.equal(host.fileExists("C:\\Program Files\\Zotero\\zotero.exe"), false);
+      assert.throws(() => host.notifyUser("x"), /WPS alert function is unavailable/);
+      assert.throws(() => host.launch("x"), /WPS Shell function is unavailable/);
+      assert.equal(host.getEnv("ProgramFiles"), null);
+      assert.equal(host.readRegistryString({ hive: "HKCU", subkey: "SOFTWARE\\Zotero" }), null);
+    } finally {
+      for (const name of names) {
+        const descriptor = previous[name];
+        if (descriptor) {
+          Object.defineProperty(globalThis, name, descriptor);
+        }
+      }
+    }
+  });
+
+  it("resolves global Shell, ffi, and FFI lazily when overrides are absent", () => {
+    const previous = {
+      Shell: Object.getOwnPropertyDescriptor(globalThis, "Shell"),
+      ffi: Object.getOwnPropertyDescriptor(globalThis, "ffi"),
+      FFI: Object.getOwnPropertyDescriptor(globalThis, "FFI"),
+    };
+    const recorded = [];
+    const { runtime } = createRuntime({
+      env: { ProgramFiles: "C:\\Program Files" },
+      registry: { "HKCU|SOFTWARE\\Zotero|": "11.0" },
+      shell: (commandLine, style) => recorded.push([commandLine, style]),
+    });
+    try {
+      Object.defineProperty(globalThis, "Shell", {
+        configurable: true,
+        writable: true,
+        value: runtime.shell(),
+      });
+      Object.defineProperty(globalThis, "ffi", {
+        configurable: true,
+        writable: true,
+        value: runtime.ffi(),
+      });
+      Object.defineProperty(globalThis, "FFI", {
+        configurable: true,
+        writable: true,
+        value: runtime.FFI(),
+      });
+      const host = createJsaHost();
+      host.launch('"C:\\Zotero\\zotero.exe" -silent');
+      assert.deepEqual(recorded, [['"C:\\Zotero\\zotero.exe" -silent', 1]]);
+      assert.equal(host.getEnv("ProgramFiles"), "C:\\Program Files");
+      assert.equal(host.readRegistryString({ hive: "HKCU", subkey: "SOFTWARE\\Zotero" }), "11.0");
+    } finally {
+      for (const key of Object.keys(previous)) {
+        const descriptor = previous[key];
+        if (descriptor) {
+          Object.defineProperty(globalThis, key, descriptor);
+        } else {
+          delete globalThis[key];
+        }
+      }
+    }
+  });
 });
 
 describe("createJsaHost - fileExists", () => {
@@ -277,6 +348,11 @@ describe("createJsaHost - getEnv via lazy ffi", () => {
     assert.equal(createJsaHost(noFfi.runtime).getEnv("ProgramFiles"), null);
     const noLoadLibrary = createRuntime({ ffi: {} });
     assert.equal(createJsaHost(noLoadLibrary.runtime).getEnv("ProgramFiles"), null);
+  });
+
+  it("returns null when a positive-length environment value decodes to an empty string", () => {
+    const { runtime } = createRuntime({ env: { LEADING_NUL: "\u0000rest" } });
+    assert.equal(createJsaHost(runtime).getEnv("LEADING_NUL"), null);
   });
 
   it("returns null after a denied library load and caches the failure", () => {

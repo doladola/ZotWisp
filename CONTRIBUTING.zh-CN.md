@@ -25,9 +25,9 @@ npm run ci
 
 ## 本地与 GitHub 流程
 
-项目先在本地研发；GitHub Issues、PR、规则集与工作流保持就绪，待公开远程仓库启用。
+项目通过托管在 GitHub 的 Issue、分支与 Pull Request 研发；本地流程镜像同样的门禁。
 
-1. **台账项**：每个改动都对应 `ROADMAP.md` 中的工作包；有远程仓库后对应一个 GitHub Issue。编码前先写清问题、范围、验收标准与测试计划。
+1. **台账项**：每个改动都对应一个 GitHub Issue 或 `ROADMAP.md` 中的工作包。编码前先写清问题、范围、验收标准与测试计划。
 2. **分支**：从最新的 `main` 切出 `feat/<id>-slug`、`fix/<id>-slug`、`docs/`、`test/`、`chore/`、`ci/` 或 `release/vX.Y.Z`。
 3. **提交**：遵循 [Conventional Commits](https://www.conventionalcommits.org/)，例如 `feat(macro): map refresh button to refresh command`。每个提交应便于评审，行为变更必须带测试。
 4. **本地校验**：运行 `npm run ci`；涉及宏、功能区、构建或安装器的改动还必须完成手工 E2E 清单。
@@ -56,4 +56,4 @@ npm run ci
 
 ## 标签
 
-`type/bug`、`type/feature`、`type/docs`、`type/chore`、`type/release`、`area/macro`、`area/build`、`area/installer`、`area/ci`、`area/docs`、`area/release`、`priority/p0`–`priority/p3`、`status/needs-triage`、`status/needs-info`、`status/blocked`、`status/e2e-required`、`dependencies`、`skip-changelog`。
+`type/bug`、`type/feature`、`type/docs`、`type/chore`、`type/release`、`area/macro`、`area/build`、`area/installer`、`area/ci`、`area/docs`、`area/release`、`priority/p0`、`priority/p1`、`priority/p2`、`priority/p3`、`status/needs-triage`、`status/needs-info`、`status/blocked`、`status/e2e-required`、`dependencies`、`skip-changelog`。

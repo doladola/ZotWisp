@@ -70,7 +70,7 @@ Always **start Zotero and keep it running** before clicking a ZotWisp button. Th
 ### Option B: build and install from source
 
 ```powershell
-git clone <repository-url>
+git clone https://github.com/doladola/ZotWisp.git
 cd ZotWisp
 npm ci
 npm run ci

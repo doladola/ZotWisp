@@ -133,6 +133,27 @@ describe("locateZotero - environment fallback", () => {
     });
     assert.equal(locateZotero(host), "D:\\Tools\\Zotero\\zotero.exe");
   });
+
+  it("ignores whitespace-only environment bases and registry install directories", () => {
+    const custom = "D:\\Good\\zotero.exe";
+    const version = "11.0";
+    const { host } = createFakeLocatorHost({
+      files: [custom],
+      env: { ProgramFiles: "   ", LOCALAPPDATA: "  " },
+      registry: {
+        [registryKey("HKCU", "default", ZOTERO_ROOT_KEY, "CurrentVersion")]: version,
+        [registryKey(
+          "HKCU",
+          "default",
+          `${ZOTERO_ROOT_KEY}\\${version}\\Main`,
+          "Install Directory",
+        )]: "   ",
+        [registryKey("HKCU", "default", `SOFTWARE\\Zotero\\Zotero ${version}\\bin`, "PathToExe")]:
+          custom,
+      },
+    });
+    assert.equal(locateZotero(host), custom);
+  });
 });
 
 describe("locateZotero - registry fallback", () => {
