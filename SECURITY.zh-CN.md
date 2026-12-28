@@ -13,8 +13,7 @@
 
 发现安全漏洞时**不要公开提 Issue**。
 
-- 仓库托管到 GitHub 后，请使用 **Security → Report a vulnerability**（GitHub 私密漏洞报告），让报告仅在您与维护者之间可见。
-- 仅本地阶段，请通过获取本仓库的同一私有渠道联系维护者。
+- 请在 GitHub 仓库使用 **Security → Report a vulnerability**（GitHub 私密漏洞报告），让报告仅在您与维护者之间可见。
 
 请在报告中包含受影响的版本或提交、WPS 与 Zotero 版本、使用合成数据的最小复现步骤、影响及可能的缓解建议。请勿附带真实文献库数据、凭据或个人路径。
 

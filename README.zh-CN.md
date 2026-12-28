@@ -70,7 +70,7 @@ ZotWisp 在 WPS 文字功能区添加一个带 7 个按钮的 **Zotero** 选项�
 ### 方式 B：从源码构建并安装
 
 ```powershell
-git clone <repository-url>
+git clone https://github.com/doladola/ZotWisp.git
 cd ZotWisp
 npm ci
 npm run ci

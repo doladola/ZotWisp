@@ -53,6 +53,15 @@ Describe 'uninstall.ps1' {
         ($output -join "`n") | Should -Match 'does not exist'
     }
 
+    It 'cleans stale lock files even when ZotWisp.dotm is absent' {
+        $fixture = New-UninstallFixture
+        $lock = Join-Path $fixture.Startup '~$otwisp.dotm'
+        [System.IO.File]::WriteAllText($lock, 'lock')
+        $output = & $script:uninstallScript -StartupDirectory $fixture.Startup -SkipProcessCheck
+        Test-Path -LiteralPath $lock | Should -BeFalse
+        ($output -join "`n") | Should -Match 'Removed stale lock file'
+    }
+
     It 'honours -WhatIf and keeps the template' {
         $fixture = New-UninstallFixture
         $target = Join-Path $fixture.Startup 'ZotWisp.dotm'

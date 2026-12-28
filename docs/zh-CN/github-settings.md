@@ -8,8 +8,8 @@
 
 - 默认分支：`main`；仅允许 squash merge；自动删除已合并分支；可选开启 auto-merge。
 - 关闭不需要的功能：Wiki、Projects（按需保留）；启用 Issues 与私密漏洞报告。
-- 仓库描述：`Minimal WPS Writer integration for Zotero using a single JSA macro template and Zotero's official WinWord agent`。
-- Topics：`zotero`、`wps`、`wps-office`、`jsa`、`citation`、`word-processor`、`windows`。
+- 仓库描述：`A minimal, offline, open-source Windows integration that brings Zotero citations to WPS Writer through one JSA macro template.`。
+- Topics：`zotero`、`wps`、`wps-office`、`jsa`、`citation`、`word-processor`、`windows`、`zotero-plugin`。
 
 ## 分支与标签保护
 
@@ -21,10 +21,11 @@
 
 ## Actions 与供应链
 
-- **Settings → Actions → General**：仅允许 GitHub 官方与已验证的 Marketplace Action；`GITHUB_TOKEN` 默认权限设为只读；禁止 Actions 批准 PR。
+- **Settings → Actions → General**：仅允许 GitHub 官方与已验证的 Marketplace Action；要求 Action 固定到完整提交 SHA；`GITHUB_TOKEN` 默认权限设为只读；禁止 Actions 批准 PR。
 - 工作流将第三方 Action 固定到完整提交 SHA，由 Dependabot 每周更新。
-- 启用 **Dependabot alerts**、**Dependabot security updates**、**Code scanning**（CodeQL）、**Secret scanning** 与 **Push protection**。
-- 在 Security 中启用 **Private vulnerability reporting**。
+- 在运行 `dependency-review` 前启用 **Dependency graph**：公共仓库默认不开启。使用 `gh api -X PUT repos/{owner}/{repo}/vulnerability-alerts` 启用 Dependabot alerts 时会同时启用依赖图；可用 `gh api repos/{owner}/{repo}/dependency-graph/sbom` 验证。
+- 启用 **Dependabot alerts**、**Dependabot security updates**（`gh api -X PUT repos/{owner}/{repo}/automated-security-fixes`）、**Code scanning**（CodeQL）、**Secret scanning** 与 **Push protection**。
+- 在 Security 中启用 **Private vulnerability reporting**（`gh api -X PUT repos/{owner}/{repo}/private-vulnerability-reporting`）。
 - 建议为发布工作流创建需要审批的 `release` environment（可选；tag 推送本身已限维护者）。
 
 ## 发布工作流前提
@@ -37,9 +38,13 @@
 
 ```powershell
 # 安装并以仓库管理员身份登录 GitHub CLI 后：
+# 标签示例（请创建 CONTRIBUTING.zh-CN.md 中列出的全部标签）：
 gh label create type/bug --color d73a4a --description "Defect"
 gh api -X POST repos/{owner}/{repo}/rulesets --input .github/rulesets/main.json
 gh api -X POST repos/{owner}/{repo}/rulesets --input .github/rulesets/tags.json
+gh api -X PUT repos/{owner}/{repo}/vulnerability-alerts
+gh api -X PUT repos/{owner}/{repo}/automated-security-fixes
+gh api -X PUT repos/{owner}/{repo}/private-vulnerability-reporting
 ```
 
 如 GitHub Rulesets API 字段发生变化，请同步调整规则集载荷并在发布 PR 中记录。

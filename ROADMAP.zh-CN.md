@@ -3,7 +3,7 @@
 [English](ROADMAP.md)
 
 ZotWisp 是一个小型、安全优先、仅面向 Windows 的 WPS 文字 Zotero 集成工具。
-本路线图同时充当本地 Issue 台账：每个工作包都按可直接转为 GitHub Issue 的粒度编写。
+本路线图与 GitHub Issues 共同充当工作台账：每个工作包都写明范围与验收门禁。
 
 ## 产品边界
 

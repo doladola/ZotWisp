@@ -8,8 +8,8 @@ This checklist keeps the hosted repository consistent with the workflows and rul
 
 - Default branch: `main`; squash merge only; automatically delete head branches; allow auto-merge (optional).
 - Disable unused features: Wiki, Projects unless needed; enable Issues and private vulnerability reporting.
-- Repository description: `Minimal WPS Writer integration for Zotero using a single JSA macro template and Zotero's official WinWord agent`.
-- Topics: `zotero`, `wps`, `wps-office`, `jsa`, `citation`, `word-processor`, `windows`.
+- Repository description: `A minimal, offline, open-source Windows integration that brings Zotero citations to WPS Writer through one JSA macro template.`
+- Topics: `zotero`, `wps`, `wps-office`, `jsa`, `citation`, `word-processor`, `windows`, `zotero-plugin`.
 
 ## Branch and tag protection
 
@@ -21,10 +21,11 @@ This checklist keeps the hosted repository consistent with the workflows and rul
 
 ## Actions and supply chain
 
-- **Settings → Actions → General**: allow GitHub-authored actions and verified Marketplace actions only; default `GITHUB_TOKEN` permissions = read-only; disallow pull request approval by Actions.
+- **Settings → Actions → General**: allow GitHub-authored actions and verified Marketplace actions only; require actions to be pinned to a full-length commit SHA; default `GITHUB_TOKEN` permissions = read-only; disallow pull request approval by Actions.
 - Workflows pin third-party actions to full commit SHAs. Dependabot updates pins weekly.
-- Enable **Dependabot alerts**, **Dependabot security updates**, **Code scanning** (CodeQL), **Secret scanning**, and **Push protection**.
-- Enable **Private vulnerability reporting** under Security.
+- Enable **Dependency graph** before `dependency-review`: it is not enabled by default on public repositories. Enabling Dependabot alerts with `gh api -X PUT repos/{owner}/{repo}/vulnerability-alerts` also enables the dependency graph; verify with `gh api repos/{owner}/{repo}/dependency-graph/sbom`.
+- Enable **Dependabot alerts**, **Dependabot security updates** (`gh api -X PUT repos/{owner}/{repo}/automated-security-fixes`), **Code scanning** (CodeQL), **Secret scanning**, and **Push protection**.
+- Enable **Private vulnerability reporting** under Security (`gh api -X PUT repos/{owner}/{repo}/private-vulnerability-reporting`).
 - Recommended: add a `release` environment with required reviewers for release workflow approval (optional; tag pushes are already maintainer-only).
 
 ## Release workflow prerequisites
@@ -37,9 +38,13 @@ This checklist keeps the hosted repository consistent with the workflows and rul
 
 ```powershell
 # After installing and authenticating GitHub CLI as a repository admin:
+# Label example (create every label listed in CONTRIBUTING.md):
 gh label create type/bug --color d73a4a --description "Defect"
 gh api -X POST repos/{owner}/{repo}/rulesets --input .github/rulesets/main.json
 gh api -X POST repos/{owner}/{repo}/rulesets --input .github/rulesets/tags.json
+gh api -X PUT repos/{owner}/{repo}/vulnerability-alerts
+gh api -X PUT repos/{owner}/{repo}/automated-security-fixes
+gh api -X PUT repos/{owner}/{repo}/private-vulnerability-reporting
 ```
 
 Adjust the ruleset payloads with the repository's ruleset API if fields evolve. Document changes in the release PR.

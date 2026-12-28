@@ -20,10 +20,10 @@ npm run ci
 | 命令                                      | 用途                                                                               |
 | ----------------------------------------- | ---------------------------------------------------------------------------------- |
 | `npm run format` / `npm run format:check` | 应用 / 校验 Prettier 格式（中英文 Markdown、JS/MJS、YAML、JSON）。                 |
-| `npm run lint`                            | ESLint 9 flat config；对宏源码强制安全规则（`no-eval`、禁用全局对象、受限语法）。  |
+| `npm run lint`                            | ESLint flat config；对宏源码强制安全规则（`no-eval`、禁用全局对象、受限语法）。    |
 | `npm run typecheck`                       | 使用 `tsc --noEmit` 与严格 `checkJs` 检查运行时与构建代码。                        |
 | `npm run test:unit`                       | Node 内置测试运行器执行单元测试。                                                  |
-| `npm run test:coverage`                   | 带 V8 覆盖率阈值的单元测试（行/函数 ≥95%，分支 ≥90%，仅统计 `src/**`）。           |
+| `npm run test:coverage`                   | 带 V8 覆盖率阈值的单元测试（行/分支/函数均为 100%，仅统计 `src/**`）。             |
 | `npm test`                                | 单元 + 契约 + 产物测试（包含 VM 沙箱中执行最终宏）。                               |
 | `npm run build`                           | 打包宏并生成 `dist\ZotWisp.dotm`；写入前自检。                                     |
 | `npm run verify`                          | 按 `package.json` 版本独立校验 `dist\ZotWisp.dotm`。                               |
@@ -52,7 +52,7 @@ scripts/*.mjs                   CLI 入口
 scripts/install.ps1             用户安装脚本（PS 5.1+，中英双语输出）
 scripts/uninstall.ps1           用户卸载脚本
 tests/unit/                     纯单元测试
-tests/contract/                 功能区与协议契约测试
+tests/contract/                 功能区/协议与仓库治理测试
 tests/artifact/                 产物、校验器、打包与 VM 测试
 tests/pester/                   安装/卸载脚本测试
 tests/e2e/                      手工验收清单
@@ -87,9 +87,9 @@ docs/                           中英双语架构/开发/测试/发布/ADR 文�
 
 ## 本地与 GitHub 流程
 
-项目先在本地 Git 流程下研发；GitHub 模板、规则集与工作流保持就绪，待远程仓库启用。
+项目通过 GitHub Issue、分支与 Pull Request 研发；本地流程镜像同样的门禁。
 
-1. 本地用 `ROADMAP.md` 中的工作包跟踪每项改动，有远程仓库后对应 GitHub Issue。先写清范围、验收标准与测试计划。
+1. 每次改动对应一个 GitHub Issue 或 `ROADMAP.md` 中的工作包。先写清范围、验收标准与测试计划。
 2. 从 `main` 切出 `feat/<id>-slug`、`fix/<id>-slug`、`docs/`、`test/`、`chore/`、`ci/` 或 `release/vX.Y.Z`。
 3. 提交使用 Conventional Commits，例如 `fix(macro): handle trailing slash in document path`。
 4. 行为变更先补失败测试再通过，并同步更新双语文档。

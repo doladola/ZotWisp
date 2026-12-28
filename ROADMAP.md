@@ -3,7 +3,7 @@
 [简体中文](ROADMAP.zh-CN.md)
 
 ZotWisp is a small, security-first, Windows-only WPS Writer integration for Zotero.
-The roadmap doubles as the local issue ledger: every work package is written so it can be copied into a GitHub issue once a remote is available.
+The roadmap doubles as a work ledger alongside GitHub issues; every work package states its scope and verification gates.
 
 ## Product boundaries
 

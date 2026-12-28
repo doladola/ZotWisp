@@ -7,7 +7,7 @@
 | 层级       | 位置                     | 工具                                                                         | 证明内容                                                                                                                                                                              | 门禁                                             |
 | ---------- | ------------------------ | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
 | 单元测试   | `tests/unit/`            | `node:test`                                                                  | 协议映射、Windows 参数引用、路径解析、定位顺序/回退、控制器分支、双语提示、注入替身的 JSA 宿主适配器、ZIP 写入器、JDEData XML 往返、CustomUI 生成器、安全策略、隐私扫描器、发布准备。 | CI 覆盖率阈值                                    |
-| 契约测试   | `tests/contract/`        | `node:test`                                                                  | 功能区配置与协议共享完全一致的按钮 ID、顺序、命令与回调名。                                                                                                                           | CI                                               |
+| 契约测试   | `tests/contract/`        | `node:test`                                                                  | 功能区配置与协议共享完全一致的按钮 ID、顺序、命令与回调名；规则集、工作流 SHA 固定、Dependabot、标签、Issue 选择器与变更日志/版本保持一致。                                           | CI                                               |
 | 产物测试   | `tests/artifact/`        | `node:test` + fflate + xmldom + Acorn                                        | 确定性构建、独立校验成功、篡改矩阵、发布 zip/SBOM/校验和、CLI 脚本，以及在类 WPS 的 Node `vm` 沙箱中执行最终宏。                                                                      | CI                                               |
 | PowerShell | `tests/pester/`          | Pester 5.5+，PowerShell 7 与 Windows PowerShell 5.1                          | 安装器哈希校验、幂等安装、冲突阻断/备份/忽略、jsaddons 检测、`-WhatIf`、卸载器文件保留与锁文件清理。                                                                                  | CI `installer` 任务（`pwsh`、`powershell` 矩阵） |
 | 静态检查   | 全仓库                   | ESLint、Prettier、`tsc --checkJs`、`npm run audit:privacy`、PSScriptAnalyzer | 格式、严格类型、禁用运行时 API、个人信息/密钥泄漏、PowerShell 规范。                                                                                                                  | CI                                               |
@@ -36,8 +36,8 @@ Invoke-Pester -Path tests\pester -Output Detailed -CI
 
 ## 覆盖率策略
 
-- `npm run test:coverage` 只统计 `src/**`，阈值：行 ≥95%、分支 ≥90%、函数 ≥95%。
-- 当前行覆盖率超过 99%、分支覆盖率超过 97%；新增纯模块应保持 100% 函数覆盖率。
+- `npm run test:coverage` 只统计 `src/**`，阈值：行、分支、函数均为 100%。
+- 当前行、分支与函数覆盖率均为 100%；新增运行时代码时请保持这一水平。
 - `src/macro/jsa-host.js` 通过注入运行时替身测试（不使用 mock 库），覆盖 FFI 拒绝、本机调用抛错以及失败缓存。
 - `src/macro/controller.js`、`locator.js`、`windows.js`、`command.js`、`messages.js` 均为纯逻辑并覆盖所有分支。
 - 产物测试还会在 `vm` 沙箱中用假的 `Application`、`FileSystem`、`Shell`、`alert` 执行生成的宏，覆盖懒加载、缓存、7 个按钮、无文档、无 Zotero（无 ffi）、Shell 异常以及未保存文档名。
