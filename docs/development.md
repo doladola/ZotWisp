@@ -94,7 +94,7 @@ The project is developed with a local Git flow; GitHub templates, rulesets, and 
 3. Use Conventional Commits, e.g. `fix(macro): handle trailing slash in document path`.
 4. Add failing-then-passing tests for behavior changes and update bilingual docs.
 5. Run `npm run ci` and, for runtime/ribbon/build/installer changes, execute `tests/e2e/CHECKLIST.md`.
-6. Locally merge with `git merge --no-ff` and a PR-style commit body (`Summary`, `Changes`, `Tests`, `Refs`, `Risk`). On GitHub open a PR using the template, pass required checks, get approval, and squash merge.
+6. Locally merge with `git merge --no-ff` and a PR-style commit body (`Summary`, `Changes`, `Tests`, `Refs`, `Risk`). On GitHub open a PR using the template, pass required checks (review is optional under the solo-maintainer ruleset), and squash merge.
 7. Release via [docs/release.md](release.md).
 
 ## Privacy rules

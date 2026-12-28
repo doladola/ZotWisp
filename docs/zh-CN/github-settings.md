@@ -17,7 +17,7 @@
 2. 导入或重建 `.github/rulesets/main.json` 与 `.github/rulesets/tags.json` 中的规则集。JSON 采用 GitHub Rulesets API 载荷格式；若导入对话框要求导出格式，请在 **Settings → Rules → Rulesets** 中手动重建相同规则。
 3. `main` 必需检查：`verify`、`installer`、`dependency-review`、`CodeQL`；开启“合并前要求分支为最新”、线性历史、会话解决与仅 squash 合并。
 4. 保护匹配 `refs/tags/v*` 的标签，禁止删除与更新。
-5. 单人维护者注意：GitHub 不允许批准自己的 PR。可增加第二位维护者评审，或将规则集置于 Evaluate 模式 / 在发布 PR 中明确记录管理员绕过。绝不可绕过必需的状态检查。
+5. 评审模式：仓库内规则集将 `required_approving_review_count` 设为 `0`，使单人维护者在全部必需检查通过后即可合并 PR。未来增加维护者时，请在同一次 PR 中把它提升为 `1`，并同步更新 `.github/rulesets/main.json`。绝不可绕过必需的状态检查。
 
 ## Actions 与供应链
 

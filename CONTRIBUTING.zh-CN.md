@@ -31,7 +31,7 @@ npm run ci
 2. **分支**：从最新的 `main` 切出 `feat/<id>-slug`、`fix/<id>-slug`、`docs/`、`test/`、`chore/`、`ci/` 或 `release/vX.Y.Z`。
 3. **提交**：遵循 [Conventional Commits](https://www.conventionalcommits.org/)，例如 `feat(macro): map refresh button to refresh command`。每个提交应便于评审，行为变更必须带测试。
 4. **本地校验**：运行 `npm run ci`；涉及宏、功能区、构建或安装器的改动还必须完成手工 E2E 清单。
-5. **评审边界**：本地使用 `git merge --no-ff`，合并提交正文采用 PR 模板结构（Summary / Changes / Tests / Refs / Risk）。在 GitHub 上使用 PR 模板，等待必需检查通过并获批后 squash 合并。
+5. **评审边界**：本地使用 `git merge --no-ff`，合并提交正文采用 PR 模板结构（Summary / Changes / Tests / Refs / Risk）。在 GitHub 上使用 PR 模板，等待必需检查通过（单人维护者规则集下评审可选）后 squash 合并。
 6. **发布**：遵循 [docs/zh-CN/release.md](docs/zh-CN/release.md)。
 
 ## 编码规范
