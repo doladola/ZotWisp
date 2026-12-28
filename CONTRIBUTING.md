@@ -31,7 +31,7 @@ The project is developed locally first; GitHub issues, pull requests, rulesets, 
 2. **Branch**: branch from an up-to-date `main` using `feat/<id>-slug`, `fix/<id>-slug`, `docs/`, `test/`, `chore/`, `ci/`, or `release/vX.Y.Z`.
 3. **Commits**: use [Conventional Commits](https://www.conventionalcommits.org/), for example `feat(macro): map refresh button to refresh command`. Keep commits reviewable and include tests with behavior changes.
 4. **Verify locally**: run `npm run ci` and, for macro/ribbon/build/installer changes, complete the manual E2E checklist.
-5. **Review boundary**: locally, merge with `git merge --no-ff` and a pull-request-style commit body (`Summary`, `Changes`, `Tests`, `Refs`, `Risk`). On GitHub, open a PR using the template, wait for required checks, get approval, and squash merge.
+5. **Review boundary**: locally, merge with `git merge --no-ff` and a pull-request-style commit body (`Summary`, `Changes`, `Tests`, `Refs`, `Risk`). On GitHub, open a PR using the template, wait for required checks (review is optional under the solo-maintainer ruleset), and squash merge.
 6. **Release**: follow [docs/release.md](docs/release.md).
 
 ## Coding standards

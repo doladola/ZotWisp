@@ -94,7 +94,7 @@ docs/                           中英双语架构/开发/测试/发布/ADR 文�
 3. 提交使用 Conventional Commits，例如 `fix(macro): handle trailing slash in document path`。
 4. 行为变更先补失败测试再通过，并同步更新双语文档。
 5. 运行 `npm run ci`；涉及运行时、功能区、构建或安装器时执行 `tests/e2e/CHECKLIST.md`。
-6. 本地使用 `git merge --no-ff`，合并提交正文采用 PR 模板结构（Summary / Changes / Tests / Refs / Risk）。在 GitHub 上使用 PR 模板，通过必需检查并获批后 squash 合并。
+6. 本地使用 `git merge --no-ff`，合并提交正文采用 PR 模板结构（Summary / Changes / Tests / Refs / Risk）。在 GitHub 上使用 PR 模板，通过必需检查（单人维护者规则集下评审可选）后 squash 合并。
 7. 发布流程见 [docs/zh-CN/release.md](release.md)。
 
 ## 隐私规则

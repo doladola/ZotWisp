@@ -17,7 +17,7 @@ This checklist keeps the hosted repository consistent with the workflows and rul
 2. Import or recreate the rulesets in `.github/rulesets/main.json` and `.github/rulesets/tags.json`. The JSON files use the GitHub Rulesets API payload shape; recreate the same rules in **Settings → Rules → Rulesets** if the import dialog asks for an exported format.
 3. Required status checks on `main`: `verify`, `installer`, `dependency-review`, `CodeQL`. Enable “Require branches to be up to date before merging”, linear history, conversation resolution, and squash-only merging.
 4. Protect tags matching `refs/tags/v*` from deletion and updates.
-5. Solo-maintainer note: GitHub does not allow approving your own pull request. Either configure a second maintainer as reviewer, or keep the ruleset in “Evaluate” mode / use administrator bypass explicitly documented in the release PR. Never bypass required status checks.
+5. Review model: the committed ruleset sets `required_approving_review_count` to `0` so a solo maintainer can merge pull requests once every required check passes. If more maintainers join, raise it to `1` here and in `.github/rulesets/main.json` in the same pull request. Never bypass required status checks.
 
 ## Actions and supply chain
 
